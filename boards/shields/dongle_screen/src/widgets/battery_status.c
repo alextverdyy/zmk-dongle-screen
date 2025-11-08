@@ -154,21 +154,26 @@ static void set_battery_symbol(lv_obj_t *widget, struct battery_state state) {
 
     // Style the bar indicator and border to the various states.
     if (state.level <= 10) {
-        lv_obj_set_style_border_color(bar, lv_palette_main(LV_PALETTE_RED), 0);
-        lv_obj_set_style_bg_color(bar, lv_palette_main(LV_PALETTE_RED), LV_PART_INDICATOR); 
-    } else if (state.level <= 20) {
-        lv_obj_set_style_border_color(bar, lv_palette_main(LV_PALETTE_ORANGE), 0);
-        lv_obj_set_style_bg_color(bar, lv_palette_main(LV_PALETTE_ORANGE), LV_PART_INDICATOR); 
-    } else if (state.level <= 30) {
-        lv_obj_set_style_border_color(bar, lv_palette_main(LV_PALETTE_YELLOW), 0);
-        lv_obj_set_style_bg_color(bar, lv_palette_main(LV_PALETTE_YELLOW), LV_PART_INDICATOR); 
-    } else if (state.level <= 90) {
-        lv_obj_set_style_border_color(bar, lv_palette_main(LV_PALETTE_GREEN), 0);
-        lv_obj_set_style_bg_color(bar, lv_palette_main(LV_PALETTE_GREEN), LV_PART_INDICATOR); 
+      // Danger (empty)
+      lv_obj_set_style_border_color(bar, lv_palette_main(LV_PALETTE_RED), 0);
+      lv_obj_set_style_bg_color(bar, lv_palette_main(LV_PALETTE_DEEP_ORANGE), LV_PART_INDICATOR);
+    } else if (state.level <= 25) {
+      // Warning (low)
+      lv_obj_set_style_border_color(bar, lv_palette_main(LV_PALETTE_ORANGE), 0);
+      lv_obj_set_style_bg_color(bar, lv_palette_main(LV_PALETTE_AMBER), LV_PART_INDICATOR);
+    } else if (state.level <= 50) {
+      // Moderate (mid)
+      lv_obj_set_style_border_color(bar, lv_palette_main(LV_PALETTE_YELLOW), 0);
+      lv_obj_set_style_bg_color(bar, lv_palette_main(LV_PALETTE_LIGHT_GREEN), LV_PART_INDICATOR);
+    } else if (state.level <= 80) {
+      // Healthy (good)
+      lv_obj_set_style_border_color(bar, lv_palette_main(LV_PALETTE_GREEN), 0);
+      lv_obj_set_style_bg_color(bar, lv_palette_main(LV_PALETTE_TEAL), LV_PART_INDICATOR);
     } else {
-        lv_obj_set_style_border_color(bar, lv_palette_main(LV_PALETTE_INDIGO), 0);
-        lv_obj_set_style_bg_color(bar, lv_palette_main(LV_PALETTE_INDIGO), LV_PART_INDICATOR); 
-    }
+      // Excellent (full)
+      lv_obj_set_style_border_color(bar, lv_palette_main(LV_PALETTE_BLUE), 0);
+      lv_obj_set_style_bg_color(bar, lv_palette_main(LV_PALETTE_LIGHT_BLUE), LV_PART_INDICATOR);
+  }
 
     lv_obj_clear_flag(bar, LV_OBJ_FLAG_HIDDEN);
     lv_obj_move_foreground(bar);

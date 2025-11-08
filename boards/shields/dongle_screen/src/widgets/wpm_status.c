@@ -78,14 +78,14 @@ int zmk_widget_wpm_status_init(struct zmk_widget_wpm_status *widget, lv_obj_t *p
 
     // Set the bar style.
     lv_style_init(&style_bg);
-    lv_style_set_border_color(&style_bg, lv_palette_darken(LV_PALETTE_GREY,3));
+    lv_style_set_border_color(&style_bg, lv_palette_darken(LV_PALETTE_BLUE_GREY,3));
     lv_style_set_border_width(&style_bg, 1);
     lv_style_set_radius(&style_bg, 10);
 
     lv_style_init(&style_indic);
     lv_style_set_bg_opa(&style_indic, LV_OPA_COVER);
-    lv_style_set_bg_color(&style_indic, lv_palette_main(LV_PALETTE_YELLOW));
-    lv_style_set_bg_grad_color(&style_indic, lv_palette_main(LV_PALETTE_BLUE));
+    lv_style_set_bg_color(&style_indic, lv_palette_main(LV_PALETTE_DEEP_PURPLE));
+    lv_style_set_bg_grad_color(&style_indic, lv_palette_main(LV_PALETTE_CYAN));
     lv_style_set_bg_grad_dir(&style_indic, LV_GRAD_DIR_HOR);
     lv_style_set_radius(&style_indic, 8);
 
@@ -99,7 +99,7 @@ int zmk_widget_wpm_status_init(struct zmk_widget_wpm_status *widget, lv_obj_t *p
     // Set the label.
     lv_label_set_text(wpm_label, "Words per Minute");
     lv_obj_set_style_text_font(wpm_label, &lv_font_montserrat_12, 0);
-    lv_obj_set_style_text_color(wpm_label, lv_palette_darken(LV_PALETTE_GREY,3), 0);
+    lv_obj_set_style_text_color(wpm_label, lv_palette_darken(LV_PALETTE_BLUE_GREY,3), 0);
     
     // Align all the objects within the newly created widget.
     lv_obj_align(bar, LV_ALIGN_TOP_LEFT, 0, 0);

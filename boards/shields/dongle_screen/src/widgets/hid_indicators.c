@@ -34,9 +34,9 @@ static void set_hid_indicators(struct zmk_widget_hid_indicators *widget, struct 
     bool scroll = state.hid_indicators & LED_SLCK;
 
     // Set the color based on active or inavtive.
-    lv_color_t caps_color = caps ? lv_palette_main(LV_PALETTE_GREEN) : lv_palette_darken(LV_PALETTE_GREY,3);
-    lv_color_t num_color = num ? lv_palette_main(LV_PALETTE_INDIGO) : lv_palette_darken(LV_PALETTE_GREY,3);
-    lv_color_t scroll_color = scroll ? lv_palette_main(LV_PALETTE_PURPLE) : lv_palette_darken(LV_PALETTE_GREY,3);
+    lv_color_t caps_color = caps ? lv_palette_main(LV_PALETTE_CYAN) : lv_palette_darken(LV_PALETTE_GREY,3);
+    lv_color_t num_color = num ? lv_palette_main(LV_PALETTE_DEEP_PURPLE) : lv_palette_darken(LV_PALETTE_GREY,3);
+    lv_color_t scroll_color = scroll ? lv_palette_main(LV_PALETTE_LIGHT_BLUE) : lv_palette_darken(LV_PALETTE_GREY,3);
 
     // Set the icon based on locked or unlocked.
     const char* cap_icon_choice = caps ? LOCK : UNLOCK;
